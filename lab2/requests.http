@@ -1,0 +1,15 @@
+# 用 VS Code 的 REST Client 擴充套件開啟此檔，點「Send Request」送出。
+
+### 1. 首頁（預期 200）
+GET http://localhost:3000/
+
+### 2. 沒帶 token（預期 401）
+GET http://localhost:3000/admin/stats
+
+### 3. token 錯誤（預期 401）
+GET http://localhost:3000/admin/stats
+x-token: wrong
+
+### 4. token 正確（預期 200）
+GET http://localhost:3000/admin/stats
+x-token: ntou-web

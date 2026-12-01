@@ -1,0 +1,16 @@
+{
+  "name": "Web Programming - Express Lab",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Express",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["humao.rest-client"]
+    }
+  }
+}

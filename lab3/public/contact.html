@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>聯絡我們</title>
+</head>
+<body>
+  <h1>聯絡我們</h1>
+
+  <h2>A. 傳統表單送出（整頁跳轉）</h2>
+  <form action="/contact" method="POST">
+    <input type="text" name="name" placeholder="姓名">
+    <input type="text" name="message" placeholder="留言">
+    <button type="submit">送出 A</button>
+  </form>
+
+  <h2>B. 用 fetch 送 JSON（頁面不跳轉）</h2>
+  <form id="formB">
+    <input type="text" name="name" placeholder="姓名">
+    <input type="text" name="message" placeholder="留言">
+    <button type="submit">送出 B</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById('formB').addEventListener('submit', async (event) => {
+      event.preventDefault(); // 阻止瀏覽器預設的整頁送出
+      const data = Object.fromEntries(new FormData(event.target).entries());
+
+      // TODO 4：用 fetch 以 POST 把 data 用 JSON 格式送到 /api/contact
+      //   再把伺服器回傳的 JSON 顯示在 #result
+      //   如果 response.ok 是 false，顯示伺服器回傳的 error 訊息
+
+    });
+  </script>
+</body>
+</html>
